@@ -14,6 +14,7 @@ Welcome to the Hummingbot Deploy repo. This repo contains bash script(s) that au
 This deployment includes:
 
 - **Condor Bot** (required): Telegram bot for managing and monitoring Hummingbot trading bots
+- **Dashboard** (port 8501): Streamlit-based web UI for bot management and monitoring
 - **Hummingbot API** (optional, port 8000): FastAPI backend service for bot operations and data management
 - **PostgreSQL Database** (port 5432, if API installed): Persistent storage for bot configurations and performance data  
 - **EMQX Broker** (port 1883, if API installed): MQTT broker for real-time bot communication and telemetry
@@ -25,17 +26,17 @@ Each repository manages its own Docker Compose configuration and setup process v
 Run this single command to download and launch the installer:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hummingbot/deploy/refs/heads/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AIOTNetwork/hummingbot-deploy/refs/heads/main/setup.sh | bash
 ```
 
 ### Installation Options
 
 ```bash
 # Fresh installation (installs Condor first, then optionally API)
-curl -fsSL https://raw.githubusercontent.com/hummingbot/deploy/refs/heads/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AIOTNetwork/hummingbot-deploy/refs/heads/main/setup.sh | bash
 
 # Upgrade existing installation
-curl -fsSL https://raw.githubusercontent.com/hummingbot/deploy/refs/heads/main/setup.sh | bash -s -- --upgrade
+curl -fsSL https://raw.githubusercontent.com/AIOTNetwork/hummingbot-deploy/refs/heads/main/setup.sh | bash -s -- --upgrade
 
 ```
 
@@ -135,6 +136,7 @@ After installation, access your services at:
 | Service | URL | Default Credentials |
 |---------|-----|---------------------|
 | Condor Bot | Your Telegram Bot | Send `/start` to your bot |
+| Hummingbot Dashboard | http://localhost:8501/ | Set during installation |
 | Hummingbot API | http://localhost:8000/docs | Set during installation |
 | PostgreSQL | localhost:5432 | Set during installation |
 | EMQX Dashboard | http://localhost:18083 | admin / public |
@@ -214,7 +216,7 @@ To upgrade your installation to the latest versions:
 ### Option 1: Re-run the installer (Recommended)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hummingbot/deploy/refs/heads/main/setup.sh | bash -s -- --upgrade
+curl -fsSL https://raw.githubusercontent.com/AIOTNetwork/hummingbot-deploy/refs/heads/main/setup.sh | bash -s -- --upgrade
 ```
 
 ### Option 2: Manual upgrade

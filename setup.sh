@@ -7,7 +7,7 @@
 set -eu
 # --- Configuration ---
 CONDOR_REPO="https://github.com/hummingbot/condor.git"
-API_REPO="https://github.com/hummingbot/hummingbot-api.git"
+API_REPO="https://github.com/AIOTNetwork/hummingbot-api.git"
 CONDOR_DIR="condor"
 API_DIR="hummingbot-api"
 DOCKER_COMPOSE=""  # Will be set by detect_docker_compose()
